@@ -5,9 +5,8 @@ set "__SCC_ARG=%~1"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -Command "& ([ScriptBlock]::Create([System.IO.File]::ReadAllText($env:__SCC_SELF, [System.Text.Encoding]::UTF8))) -NoGui:($env:__SCC_ARG -eq '-NoGui')"
 exit /b %ERRORLEVEL%
 #>
-param(
-    [switch]$NoGui
-)
+param([switch]$NoGui)
+Set-StrictMode -Version Latest
 
 try {
     if (-not $NoGui -and ([System.Threading.Thread]::CurrentThread.ApartmentState -ne [System.Threading.ApartmentState]::STA)) {
@@ -665,7 +664,7 @@ $xamlText = @'
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0">
                     <TextBlock Text="Spotify Control Center" FontSize="22" FontWeight="Bold" Foreground="#1DB954"/>
-                    <TextBlock Text="ניהול גרפי פשוט של כל ההגדרות הנסתרות, הרחבות, ערכות נושא ופרטיות בספוטייפיי" FontSize="12.5" Foreground="#A1A1AA" Margin="0,2,0,0"/>
+                    <TextBlock Text="&#x05E0;&#x05D9;&#x05D4;&#x05D5;&#x05DC; &#x05D2;&#x05E8;&#x05E4;&#x05D9; &#x05E4;&#x05E9;&#x05D5;&#x05D8; &#x05E9;&#x05DC; &#x05DB;&#x05DC; &#x05D4;&#x05D4;&#x05D2;&#x05D3;&#x05E8;&#x05D5;&#x05EA; &#x05D4;&#x05E0;&#x05E1;&#x05EA;&#x05E8;&#x05D5;&#x05EA;, &#x05D4;&#x05E8;&#x05D7;&#x05D1;&#x05D5;&#x05EA;, &#x05E2;&#x05E8;&#x05DB;&#x05D5;&#x05EA; &#x05E0;&#x05D5;&#x05E9;&#x05D0; &#x05D5;&#x05E4;&#x05E8;&#x05D8;&#x05D9;&#x05D5;&#x05EA; &#x05D1;&#x05E1;&#x05E4;&#x05D5;&#x05D8;&#x05D9;&#x05D9;&#x05E4;&#x05D9;&#x05D9;" FontSize="12.5" Foreground="#A1A1AA" Margin="0,2,0,0"/>
                 </StackPanel>
                 <WrapPanel Grid.Column="1" VerticalAlignment="Center" ItemHeight="28">
                     <Border x:Name="BadgeEngine" Background="#222222" CornerRadius="6" Padding="10,4" Margin="4,0">
@@ -684,48 +683,48 @@ $xamlText = @'
         <!-- Main Tabs -->
         <TabControl Grid.Row="1" x:Name="MainTabs">
             <!-- TAB 1: Dashboard & Installer -->
-            <TabItem Header="התקנה ופעולות (Setup)">
+            <TabItem Header="&#x05D4;&#x05EA;&#x05E7;&#x05E0;&#x05D4; &#x05D5;&#x05E4;&#x05E2;&#x05D5;&#x05DC;&#x05D5;&#x05EA; (Setup)">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4,10,8,4">
                     <StackPanel>
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="התקנה ועדכון (Installer &amp; Marketplace)" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/>
-                                <TextBlock Text="מחליף את פקודת ה-PowerShell החיצונית בקוד מקורי ומאובטח בלחיצת כפתור:" FontSize="12" Foreground="#9CA3AF" Margin="0,3,0,12"/>
+                                <TextBlock Text="&#x05D4;&#x05EA;&#x05E7;&#x05E0;&#x05D4; &#x05D5;&#x05E2;&#x05D3;&#x05DB;&#x05D5;&#x05DF; (Installer &amp; Marketplace)" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                <TextBlock Text="&#x05DE;&#x05D7;&#x05DC;&#x05D9;&#x05E3; &#x05D0;&#x05EA; &#x05E4;&#x05E7;&#x05D5;&#x05D3;&#x05EA; &#x05D4;-PowerShell &#x05D4;&#x05D7;&#x05D9;&#x05E6;&#x05D5;&#x05E0;&#x05D9;&#x05EA; &#x05D1;&#x05E7;&#x05D5;&#x05D3; &#x05DE;&#x05E7;&#x05D5;&#x05E8;&#x05D9; &#x05D5;&#x05DE;&#x05D0;&#x05D5;&#x05D1;&#x05D8;&#x05D7; &#x05D1;&#x05DC;&#x05D7;&#x05D9;&#x05E6;&#x05EA; &#x05DB;&#x05E4;&#x05EA;&#x05D5;&#x05E8;:" FontSize="12" Foreground="#9CA3AF" Margin="0,3,0,12"/>
                                 <WrapPanel>
-                                    <Button x:Name="BtnInstallEngine" Content="התקן / עדכן מנוע (Install Engine)" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"/>
-                                    <Button x:Name="BtnInstallMarket" Content="התקן חנות הרחבות (Install Marketplace)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
-                                    <Button x:Name="BtnBackupApply" Content="גיבוי והחלה ראשונית (Backup &amp; Apply)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
-                                    <Button x:Name="BtnRefresh" Content="רענון מהיר (Refresh)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnInstallEngine" Content="&#x05D4;&#x05EA;&#x05E7;&#x05DF; / &#x05E2;&#x05D3;&#x05DB;&#x05DF; &#x05DE;&#x05E0;&#x05D5;&#x05E2; (Install Engine)" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnInstallMarket" Content="&#x05D4;&#x05EA;&#x05E7;&#x05DF; &#x05D7;&#x05E0;&#x05D5;&#x05EA; &#x05D4;&#x05E8;&#x05D7;&#x05D1;&#x05D5;&#x05EA; (Install Marketplace)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnBackupApply" Content="&#x05D2;&#x05D9;&#x05D1;&#x05D5;&#x05D9; &#x05D5;&#x05D4;&#x05D7;&#x05DC;&#x05D4; &#x05E8;&#x05D0;&#x05E9;&#x05D5;&#x05E0;&#x05D9;&#x05EA; (Backup &amp; Apply)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnRefresh" Content="&#x05E8;&#x05E2;&#x05E0;&#x05D5;&#x05DF; &#x05DE;&#x05D4;&#x05D9;&#x05E8; (Refresh)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="פרופילים מוכנים בלחיצה אחת (1-Click Presets)" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/>
-                                <TextBlock Text="בחר הגדרה מוכנה מראש כדי לקבוע את כל המתגים אוטומטית (ניתן לערוך אחר כך):" FontSize="12" Foreground="#9CA3AF" Margin="0,3,0,12"/>
+                                <TextBlock Text="&#x05E4;&#x05E8;&#x05D5;&#x05E4;&#x05D9;&#x05DC;&#x05D9;&#x05DD; &#x05DE;&#x05D5;&#x05DB;&#x05E0;&#x05D9;&#x05DD; &#x05D1;&#x05DC;&#x05D7;&#x05D9;&#x05E6;&#x05D4; &#x05D0;&#x05D7;&#x05EA; (1-Click Presets)" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                <TextBlock Text="&#x05D1;&#x05D7;&#x05E8; &#x05D4;&#x05D2;&#x05D3;&#x05E8;&#x05D4; &#x05DE;&#x05D5;&#x05DB;&#x05E0;&#x05D4; &#x05DE;&#x05E8;&#x05D0;&#x05E9; &#x05DB;&#x05D3;&#x05D9; &#x05DC;&#x05E7;&#x05D1;&#x05D5;&#x05E2; &#x05D0;&#x05EA; &#x05DB;&#x05DC; &#x05D4;&#x05DE;&#x05EA;&#x05D2;&#x05D9;&#x05DD; &#x05D0;&#x05D5;&#x05D8;&#x05D5;&#x05DE;&#x05D8;&#x05D9;&#x05EA; (&#x05E0;&#x05D9;&#x05EA;&#x05DF; &#x05DC;&#x05E2;&#x05E8;&#x05D5;&#x05DA; &#x05D0;&#x05D7;&#x05E8; &#x05DB;&#x05DA;):" FontSize="12" Foreground="#9CA3AF" Margin="0,3,0,12"/>
                                 <WrapPanel>
-                                    <Button x:Name="BtnPresetRecommended" Content="מומלץ (כל הפיצ'רים + פרטיות)" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"/>
-                                    <Button x:Name="BtnPresetPrivacy" Content="פרטיות מקסימלית + ללא ספאמים" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
-                                    <Button x:Name="BtnPresetHebrewSafe" Content="מותאם לעברית (שומר על RTL)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnPresetRecommended" Content="&#x05DE;&#x05D5;&#x05DE;&#x05DC;&#x05E5; (&#x05DB;&#x05DC; &#x05D4;&#x05E4;&#x05D9;&#x05E6;'&#x05E8;&#x05D9;&#x05DD; + &#x05E4;&#x05E8;&#x05D8;&#x05D9;&#x05D5;&#x05EA;)" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnPresetPrivacy" Content="&#x05E4;&#x05E8;&#x05D8;&#x05D9;&#x05D5;&#x05EA; &#x05DE;&#x05E7;&#x05E1;&#x05D9;&#x05DE;&#x05DC;&#x05D9;&#x05EA; + &#x05DC;&#x05DC;&#x05D0; &#x05E1;&#x05E4;&#x05D0;&#x05DE;&#x05D9;&#x05DD;" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnPresetHebrewSafe" Content="&#x05DE;&#x05D5;&#x05EA;&#x05D0;&#x05DD; &#x05DC;&#x05E2;&#x05D1;&#x05E8;&#x05D9;&#x05EA; (&#x05E9;&#x05D5;&#x05DE;&#x05E8; &#x05E2;&#x05DC; RTL)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="שליטה בספוטייפיי (Client Tools &amp; Maintenance)" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/>
-                                <TextBlock Text="כלים מתקדמים לשליטה באפליקציית Spotify עצמה:" FontSize="12" Foreground="#9CA3AF" Margin="0,3,0,12"/>
+                                <TextBlock Text="&#x05E9;&#x05DC;&#x05D9;&#x05D8;&#x05D4; &#x05D1;&#x05E1;&#x05E4;&#x05D5;&#x05D8;&#x05D9;&#x05D9;&#x05E4;&#x05D9;&#x05D9; (Client Tools &amp; Maintenance)" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                <TextBlock Text="&#x05DB;&#x05DC;&#x05D9;&#x05DD; &#x05DE;&#x05EA;&#x05E7;&#x05D3;&#x05DE;&#x05D9;&#x05DD; &#x05DC;&#x05E9;&#x05DC;&#x05D9;&#x05D8;&#x05D4; &#x05D1;&#x05D0;&#x05E4;&#x05DC;&#x05D9;&#x05E7;&#x05E6;&#x05D9;&#x05D9;&#x05EA; Spotify &#x05E2;&#x05E6;&#x05DE;&#x05D4;:" FontSize="12" Foreground="#9CA3AF" Margin="0,3,0,12"/>
                                 <WrapPanel>
-                                    <Button x:Name="BtnEnableDevTools" Content="הפעל כלי מפתחים (DevTools)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
-                                    <Button x:Name="BtnBlockUpdates" Content="חסום עדכונים אוטומטיים (Block Updates)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
-                                    <Button x:Name="BtnUnblockUpdates" Content="בטל חסימת עדכונים (Unblock)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
-                                    <Button x:Name="BtnRestartSpotify" Content="הפעל מחדש ספוטייפיי (Restart)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
-                                    <Button x:Name="BtnOpenConfigDir" Content="פתח תיקיית קונפיג (Open Folder)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
-                                    <Button x:Name="BtnRestoreSpotify" Content="שחזר למצב מקורי (Restore)" Style="{StaticResource DangerBtn}" Margin="0,0,8,8"/>
-                                    <Button x:Name="BtnClearBackup" Content="נקה גיבויים (Clear Backup)" Style="{StaticResource DangerBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnEnableDevTools" Content="&#x05D4;&#x05E4;&#x05E2;&#x05DC; &#x05DB;&#x05DC;&#x05D9; &#x05DE;&#x05E4;&#x05EA;&#x05D7;&#x05D9;&#x05DD; (DevTools)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnBlockUpdates" Content="&#x05D7;&#x05E1;&#x05D5;&#x05DD; &#x05E2;&#x05D3;&#x05DB;&#x05D5;&#x05E0;&#x05D9;&#x05DD; &#x05D0;&#x05D5;&#x05D8;&#x05D5;&#x05DE;&#x05D8;&#x05D9;&#x05D9;&#x05DD; (Block Updates)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnUnblockUpdates" Content="&#x05D1;&#x05D8;&#x05DC; &#x05D7;&#x05E1;&#x05D9;&#x05DE;&#x05EA; &#x05E2;&#x05D3;&#x05DB;&#x05D5;&#x05E0;&#x05D9;&#x05DD; (Unblock)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnRestartSpotify" Content="&#x05D4;&#x05E4;&#x05E2;&#x05DC; &#x05DE;&#x05D7;&#x05D3;&#x05E9; &#x05E1;&#x05E4;&#x05D5;&#x05D8;&#x05D9;&#x05D9;&#x05E4;&#x05D9;&#x05D9; (Restart)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnOpenConfigDir" Content="&#x05E4;&#x05EA;&#x05D7; &#x05EA;&#x05D9;&#x05E7;&#x05D9;&#x05D9;&#x05EA; &#x05E7;&#x05D5;&#x05E0;&#x05E4;&#x05D9;&#x05D2; (Open Folder)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnRestoreSpotify" Content="&#x05E9;&#x05D7;&#x05D6;&#x05E8; &#x05DC;&#x05DE;&#x05E6;&#x05D1; &#x05DE;&#x05E7;&#x05D5;&#x05E8;&#x05D9; (Restore)" Style="{StaticResource DangerBtn}" Margin="0,0,8,8"/>
+                                    <Button x:Name="BtnClearBackup" Content="&#x05E0;&#x05E7;&#x05D4; &#x05D2;&#x05D9;&#x05D1;&#x05D5;&#x05D9;&#x05D9;&#x05DD; (Clear Backup)" Style="{StaticResource DangerBtn}" Margin="0,0,8,8"/>
                                 </WrapPanel>
-                                <CheckBox x:Name="ChkBypassAdmin" Content="Bypass Admin Check (לא מומלץ — רק אם הופעלת כמנהל במודע)" Style="{StaticResource DarkCheck}" Margin="0,6,0,0" Foreground="#FBBF24"/>
+                                <CheckBox x:Name="ChkBypassAdmin" Content="Bypass Admin Check (&#x05DC;&#x05D0; &#x05DE;&#x05D5;&#x05DE;&#x05DC;&#x05E5; &#x2014; &#x05E8;&#x05E7; &#x05D0;&#x05DD; &#x05D4;&#x05D5;&#x05E4;&#x05E2;&#x05DC;&#x05EA; &#x05DB;&#x05DE;&#x05E0;&#x05D4;&#x05DC; &#x05D1;&#x05DE;&#x05D5;&#x05D3;&#x05E2;)" Style="{StaticResource DarkCheck}" Margin="0,6,0,0" Foreground="#FBBF24"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -733,31 +732,31 @@ $xamlText = @'
             </TabItem>
 
             <!-- TAB 2: Spotify Hidden Features & Privacy -->
-            <TabItem Header="אופציות נסתרות ופרטיות (Options)">
+            <TabItem Header="&#x05D0;&#x05D5;&#x05E4;&#x05E6;&#x05D9;&#x05D5;&#x05EA; &#x05E0;&#x05E1;&#x05EA;&#x05E8;&#x05D5;&#x05EA; &#x05D5;&#x05E4;&#x05E8;&#x05D8;&#x05D9;&#x05D5;&#x05EA; (Options)">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4,10,8,4">
                     <StackPanel>
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="אופציות נסתרות בתוך ספוטייפיי (Additional Options)" FontSize="15" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,10"/>
+                                <TextBlock Text="&#x05D0;&#x05D5;&#x05E4;&#x05E6;&#x05D9;&#x05D5;&#x05EA; &#x05E0;&#x05E1;&#x05EA;&#x05E8;&#x05D5;&#x05EA; &#x05D1;&#x05EA;&#x05D5;&#x05DA; &#x05E1;&#x05E4;&#x05D5;&#x05D8;&#x05D9;&#x05D9;&#x05E4;&#x05D9;&#x05D9; (Additional Options)" FontSize="15" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,10"/>
 
                                 <CheckBox x:Name="ChkExperimentalFeatures" Style="{StaticResource DarkCheck}" Margin="0,4">
                                     <StackPanel>
                                         <TextBlock Text="Experimental Features (experimental_features)" FontWeight="SemiBold"/>
-                                        <TextBlock Text="פותח תפריט פיצ'רים ניסיוניים בתפריט הפרופיל בספוטייפיי — גישה לפיצ'רים עתידיים לפני כולם." FontSize="11.5" Foreground="#9CA3AF"/>
+                                        <TextBlock Text="&#x05E4;&#x05D5;&#x05EA;&#x05D7; &#x05EA;&#x05E4;&#x05E8;&#x05D9;&#x05D8; &#x05E4;&#x05D9;&#x05E6;'&#x05E8;&#x05D9;&#x05DD; &#x05E0;&#x05D9;&#x05E1;&#x05D9;&#x05D5;&#x05E0;&#x05D9;&#x05D9;&#x05DD; &#x05D1;&#x05EA;&#x05E4;&#x05E8;&#x05D9;&#x05D8; &#x05D4;&#x05E4;&#x05E8;&#x05D5;&#x05E4;&#x05D9;&#x05DC; &#x05D1;&#x05E1;&#x05E4;&#x05D5;&#x05D8;&#x05D9;&#x05D9;&#x05E4;&#x05D9;&#x05D9; &#x2014; &#x05D2;&#x05D9;&#x05E9;&#x05D4; &#x05DC;&#x05E4;&#x05D9;&#x05E6;'&#x05E8;&#x05D9;&#x05DD; &#x05E2;&#x05EA;&#x05D9;&#x05D3;&#x05D9;&#x05D9;&#x05DD; &#x05DC;&#x05E4;&#x05E0;&#x05D9; &#x05DB;&#x05D5;&#x05DC;&#x05DD;." FontSize="11.5" Foreground="#9CA3AF"/>
                                     </StackPanel>
                                 </CheckBox>
 
                                 <CheckBox x:Name="ChkHomeConfig" Style="{StaticResource DarkCheck}" Margin="0,10,0,4">
                                     <StackPanel>
                                         <TextBlock Text="Home Config Mode (home_config)" FontWeight="SemiBold"/>
-                                        <TextBlock Text="מאפשר לערוך, להסתיר ולסדר מחדש אזורים בדף הבית (Home) של ספוטייפיי דרך תפריט הפרופיל." FontSize="11.5" Foreground="#9CA3AF"/>
+                                        <TextBlock Text="&#x05DE;&#x05D0;&#x05E4;&#x05E9;&#x05E8; &#x05DC;&#x05E2;&#x05E8;&#x05D5;&#x05DA;, &#x05DC;&#x05D4;&#x05E1;&#x05EA;&#x05D9;&#x05E8; &#x05D5;&#x05DC;&#x05E1;&#x05D3;&#x05E8; &#x05DE;&#x05D7;&#x05D3;&#x05E9; &#x05D0;&#x05D6;&#x05D5;&#x05E8;&#x05D9;&#x05DD; &#x05D1;&#x05D3;&#x05E3; &#x05D4;&#x05D1;&#x05D9;&#x05EA; (Home) &#x05E9;&#x05DC; &#x05E1;&#x05E4;&#x05D5;&#x05D8;&#x05D9;&#x05D9;&#x05E4;&#x05D9;&#x05D9; &#x05D3;&#x05E8;&#x05DA; &#x05EA;&#x05E4;&#x05E8;&#x05D9;&#x05D8; &#x05D4;&#x05E4;&#x05E8;&#x05D5;&#x05E4;&#x05D9;&#x05DC;." FontSize="11.5" Foreground="#9CA3AF"/>
                                     </StackPanel>
                                 </CheckBox>
 
                                 <CheckBox x:Name="ChkSidebarConfig" Style="{StaticResource DarkCheck}" Margin="0,10,0,4">
                                     <StackPanel>
                                         <TextBlock Text="Sidebar Config Mode (sidebar_config)" FontWeight="SemiBold"/>
-                                        <TextBlock Text="מאפשר להצמיד, להסתיר ולסדר מחדש פריטים בסרגל הצד (Sidebar) דרך תפריט הפרופיל." FontSize="11.5" Foreground="#9CA3AF"/>
+                                        <TextBlock Text="&#x05DE;&#x05D0;&#x05E4;&#x05E9;&#x05E8; &#x05DC;&#x05D4;&#x05E6;&#x05DE;&#x05D9;&#x05D3;, &#x05DC;&#x05D4;&#x05E1;&#x05EA;&#x05D9;&#x05E8; &#x05D5;&#x05DC;&#x05E1;&#x05D3;&#x05E8; &#x05DE;&#x05D7;&#x05D3;&#x05E9; &#x05E4;&#x05E8;&#x05D9;&#x05D8;&#x05D9;&#x05DD; &#x05D1;&#x05E1;&#x05E8;&#x05D2;&#x05DC; &#x05D4;&#x05E6;&#x05D3; (Sidebar) &#x05D3;&#x05E8;&#x05DA; &#x05EA;&#x05E4;&#x05E8;&#x05D9;&#x05D8; &#x05D4;&#x05E4;&#x05E8;&#x05D5;&#x05E4;&#x05D9;&#x05DC;." FontSize="11.5" Foreground="#9CA3AF"/>
                                     </StackPanel>
                                 </CheckBox>
                             </StackPanel>
@@ -765,33 +764,33 @@ $xamlText = @'
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="פרטיות, ביצועים וחסימת מעקב (Privacy &amp; Preprocesses)" FontSize="15" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,10"/>
+                                <TextBlock Text="&#x05E4;&#x05E8;&#x05D8;&#x05D9;&#x05D5;&#x05EA;, &#x05D1;&#x05D9;&#x05E6;&#x05D5;&#x05E2;&#x05D9;&#x05DD; &#x05D5;&#x05D7;&#x05E1;&#x05D9;&#x05DE;&#x05EA; &#x05DE;&#x05E2;&#x05E7;&#x05D1; (Privacy &amp; Preprocesses)" FontSize="15" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,10"/>
 
                                 <CheckBox x:Name="ChkDisableSentry" Style="{StaticResource DarkCheck}" Margin="0,4">
                                     <StackPanel>
                                         <TextBlock Text="Block Sentry &amp; Qualaroo Telemetry (disable_sentry)" FontWeight="SemiBold"/>
-                                        <TextBlock Text="מונע מספוטייפיי לשלוח דוחות שגיאות, אזהרות וטלמטריה אל שרתי החברה." FontSize="11.5" Foreground="#9CA3AF"/>
+                                        <TextBlock Text="&#x05DE;&#x05D5;&#x05E0;&#x05E2; &#x05DE;&#x05E1;&#x05E4;&#x05D5;&#x05D8;&#x05D9;&#x05D9;&#x05E4;&#x05D9;&#x05D9; &#x05DC;&#x05E9;&#x05DC;&#x05D5;&#x05D7; &#x05D3;&#x05D5;&#x05D7;&#x05D5;&#x05EA; &#x05E9;&#x05D2;&#x05D9;&#x05D0;&#x05D5;&#x05EA;, &#x05D0;&#x05D6;&#x05D4;&#x05E8;&#x05D5;&#x05EA; &#x05D5;&#x05D8;&#x05DC;&#x05DE;&#x05D8;&#x05E8;&#x05D9;&#x05D4; &#x05D0;&#x05DC; &#x05E9;&#x05E8;&#x05EA;&#x05D9; &#x05D4;&#x05D7;&#x05D1;&#x05E8;&#x05D4;." FontSize="11.5" Foreground="#9CA3AF"/>
                                     </StackPanel>
                                 </CheckBox>
 
                                 <CheckBox x:Name="ChkDisableUiLogging" Style="{StaticResource DarkCheck}" Margin="0,10,0,4">
                                     <StackPanel>
                                         <TextBlock Text="Disable UI Click &amp; Scroll Tracking (disable_ui_logging)" FontWeight="SemiBold"/>
-                                        <TextBlock Text="מפסיק תיעוד ושליחה של כל לחיצה וגלילה בממשק ספוטייפיי — משפר פרטיות וביצועים." FontSize="11.5" Foreground="#9CA3AF"/>
+                                        <TextBlock Text="&#x05DE;&#x05E4;&#x05E1;&#x05D9;&#x05E7; &#x05EA;&#x05D9;&#x05E2;&#x05D5;&#x05D3; &#x05D5;&#x05E9;&#x05DC;&#x05D9;&#x05D7;&#x05D4; &#x05E9;&#x05DC; &#x05DB;&#x05DC; &#x05DC;&#x05D7;&#x05D9;&#x05E6;&#x05D4; &#x05D5;&#x05D2;&#x05DC;&#x05D9;&#x05DC;&#x05D4; &#x05D1;&#x05DE;&#x05DE;&#x05E9;&#x05E7; &#x05E1;&#x05E4;&#x05D5;&#x05D8;&#x05D9;&#x05D9;&#x05E4;&#x05D9;&#x05D9; &#x2014; &#x05DE;&#x05E9;&#x05E4;&#x05E8; &#x05E4;&#x05E8;&#x05D8;&#x05D9;&#x05D5;&#x05EA; &#x05D5;&#x05D1;&#x05D9;&#x05E6;&#x05D5;&#x05E2;&#x05D9;&#x05DD;." FontSize="11.5" Foreground="#9CA3AF"/>
                                     </StackPanel>
                                 </CheckBox>
 
                                 <CheckBox x:Name="ChkRemoveRtlRule" Style="{StaticResource DarkCheck}" Margin="0,10,0,4">
                                     <StackPanel>
                                         <TextBlock Text="Remove RTL CSS Rules (remove_rtl_rule)" FontWeight="SemiBold"/>
-                                        <TextBlock Text="מסיר חוקי CSS לתצוגה מימין-לשמאל להאצת טעינה. (למשתמשי עברית/ערבית מומלץ לכבות אופציה זו!)" FontSize="11.5" Foreground="#FBBF24"/>
+                                        <TextBlock Text="&#x05DE;&#x05E1;&#x05D9;&#x05E8; &#x05D7;&#x05D5;&#x05E7;&#x05D9; CSS &#x05DC;&#x05EA;&#x05E6;&#x05D5;&#x05D2;&#x05D4; &#x05DE;&#x05D9;&#x05DE;&#x05D9;&#x05DF;-&#x05DC;&#x05E9;&#x05DE;&#x05D0;&#x05DC; &#x05DC;&#x05D4;&#x05D0;&#x05E6;&#x05EA; &#x05D8;&#x05E2;&#x05D9;&#x05E0;&#x05D4;. (&#x05DC;&#x05DE;&#x05E9;&#x05EA;&#x05DE;&#x05E9;&#x05D9; &#x05E2;&#x05D1;&#x05E8;&#x05D9;&#x05EA;/&#x05E2;&#x05E8;&#x05D1;&#x05D9;&#x05EA; &#x05DE;&#x05D5;&#x05DE;&#x05DC;&#x05E5; &#x05DC;&#x05DB;&#x05D1;&#x05D5;&#x05EA; &#x05D0;&#x05D5;&#x05E4;&#x05E6;&#x05D9;&#x05D4; &#x05D6;&#x05D5;!)" FontSize="11.5" Foreground="#FBBF24"/>
                                     </StackPanel>
                                 </CheckBox>
 
                                 <CheckBox x:Name="ChkExposeApis" Style="{StaticResource DarkCheck}" Margin="0,10,0,4">
                                     <StackPanel>
                                         <TextBlock Text="Expose Internal Spotify APIs (expose_apis)" FontWeight="SemiBold"/>
-                                        <TextBlock Text="חושף פונקציות פנימיות של ספוטייפיי כדי שהרחבות ואפליקציות מותאמות יעבדו תקין." FontSize="11.5" Foreground="#9CA3AF"/>
+                                        <TextBlock Text="&#x05D7;&#x05D5;&#x05E9;&#x05E3; &#x05E4;&#x05D5;&#x05E0;&#x05E7;&#x05E6;&#x05D9;&#x05D5;&#x05EA; &#x05E4;&#x05E0;&#x05D9;&#x05DE;&#x05D9;&#x05D5;&#x05EA; &#x05E9;&#x05DC; &#x05E1;&#x05E4;&#x05D5;&#x05D8;&#x05D9;&#x05D9;&#x05E4;&#x05D9;&#x05D9; &#x05DB;&#x05D3;&#x05D9; &#x05E9;&#x05D4;&#x05E8;&#x05D7;&#x05D1;&#x05D5;&#x05EA; &#x05D5;&#x05D0;&#x05E4;&#x05DC;&#x05D9;&#x05E7;&#x05E6;&#x05D9;&#x05D5;&#x05EA; &#x05DE;&#x05D5;&#x05EA;&#x05D0;&#x05DE;&#x05D5;&#x05EA; &#x05D9;&#x05E2;&#x05D1;&#x05D3;&#x05D5; &#x05EA;&#x05E7;&#x05D9;&#x05DF;." FontSize="11.5" Foreground="#9CA3AF"/>
                                     </StackPanel>
                                 </CheckBox>
                             </StackPanel>
@@ -799,7 +798,7 @@ $xamlText = @'
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="הגדרות תצוגה ומפתחים (Theme Injection &amp; DevTools)" FontSize="15" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,10"/>
+                                <TextBlock Text="&#x05D4;&#x05D2;&#x05D3;&#x05E8;&#x05D5;&#x05EA; &#x05EA;&#x05E6;&#x05D5;&#x05D2;&#x05D4; &#x05D5;&#x05DE;&#x05E4;&#x05EA;&#x05D7;&#x05D9;&#x05DD; (Theme Injection &amp; DevTools)" FontSize="15" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,10"/>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
@@ -823,7 +822,7 @@ $xamlText = @'
             </TabItem>
 
             <!-- TAB 3: Extensions & Custom Apps -->
-            <TabItem Header="הרחבות ואפליקציות (Extensions &amp; Apps)">
+            <TabItem Header="&#x05D4;&#x05E8;&#x05D7;&#x05D1;&#x05D5;&#x05EA; &#x05D5;&#x05D0;&#x05E4;&#x05DC;&#x05D9;&#x05E7;&#x05E6;&#x05D9;&#x05D5;&#x05EA; (Extensions &amp; Apps)">
                 <Grid Margin="4,10,4,4">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -835,11 +834,11 @@ $xamlText = @'
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="חיפוש:" VerticalAlignment="Center" Foreground="#D1D5DB" Margin="0,0,8,0" FontSize="13"/>
-                        <TextBox Grid.Column="1" x:Name="TxtFilterExtensions" Background="#1F1F1F" Foreground="#FFFFFF" BorderBrush="#3A3A3A" BorderThickness="1" Padding="10,7" FontSize="13" ToolTip="חפש הרחבה לפי שם או תיאור"/>
+                        <TextBlock Grid.Column="0" Text="&#x05D7;&#x05D9;&#x05E4;&#x05D5;&#x05E9;:" VerticalAlignment="Center" Foreground="#D1D5DB" Margin="0,0,8,0" FontSize="13"/>
+                        <TextBox Grid.Column="1" x:Name="TxtFilterExtensions" Background="#1F1F1F" Foreground="#FFFFFF" BorderBrush="#3A3A3A" BorderThickness="1" Padding="10,7" FontSize="13" ToolTip="&#x05D7;&#x05E4;&#x05E9; &#x05D4;&#x05E8;&#x05D7;&#x05D1;&#x05D4; &#x05DC;&#x05E4;&#x05D9; &#x05E9;&#x05DD; &#x05D0;&#x05D5; &#x05EA;&#x05D9;&#x05D0;&#x05D5;&#x05E8;"/>
                         <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="8,0,0,0">
-                            <Button x:Name="BtnSelectAllExt" Content="סמן הכל" Style="{StaticResource SecondaryBtn}" Margin="0,0,6,0"/>
-                            <Button x:Name="BtnClearAllExt" Content="נקה הכל" Style="{StaticResource SecondaryBtn}"/>
+                            <Button x:Name="BtnSelectAllExt" Content="&#x05E1;&#x05DE;&#x05DF; &#x05D4;&#x05DB;&#x05DC;" Style="{StaticResource SecondaryBtn}" Margin="0,0,6,0"/>
+                            <Button x:Name="BtnClearAllExt" Content="&#x05E0;&#x05E7;&#x05D4; &#x05D4;&#x05DB;&#x05DC;" Style="{StaticResource SecondaryBtn}"/>
                         </StackPanel>
                     </Grid>
 
@@ -856,7 +855,7 @@ $xamlText = @'
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
-                                <TextBlock Grid.Row="0" Text="הרחבות JavaScript זמינות (Extensions)" FontSize="14.5" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,8"/>
+                                <TextBlock Grid.Row="0" Text="&#x05D4;&#x05E8;&#x05D7;&#x05D1;&#x05D5;&#x05EA; JavaScript &#x05D6;&#x05DE;&#x05D9;&#x05E0;&#x05D5;&#x05EA; (Extensions)" FontSize="14.5" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,8"/>
                                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                                     <StackPanel x:Name="PanelExtensions"/>
                                 </ScrollViewer>
@@ -870,7 +869,7 @@ $xamlText = @'
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
-                                <TextBlock Grid.Row="0" Text="אפליקציות סרגל צד (Custom Apps)" FontSize="14.5" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,8"/>
+                                <TextBlock Grid.Row="0" Text="&#x05D0;&#x05E4;&#x05DC;&#x05D9;&#x05E7;&#x05E6;&#x05D9;&#x05D5;&#x05EA; &#x05E1;&#x05E8;&#x05D2;&#x05DC; &#x05E6;&#x05D3; (Custom Apps)" FontSize="14.5" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,8"/>
                                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                                     <StackPanel x:Name="PanelCustomApps"/>
                                 </ScrollViewer>
@@ -881,23 +880,23 @@ $xamlText = @'
             </TabItem>
 
             <!-- TAB 4: Themes & Launch Flags -->
-            <TabItem Header="ערכות נושא והפעלה (Themes &amp; Flags)">
+            <TabItem Header="&#x05E2;&#x05E8;&#x05DB;&#x05D5;&#x05EA; &#x05E0;&#x05D5;&#x05E9;&#x05D0; &#x05D5;&#x05D4;&#x05E4;&#x05E2;&#x05DC;&#x05D4; (Themes &amp; Flags)">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4,10,8,4">
                     <StackPanel>
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="ערכת נושא וערכת צבעים (Theme &amp; Color Scheme)" FontSize="15" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,10"/>
+                                <TextBlock Text="&#x05E2;&#x05E8;&#x05DB;&#x05EA; &#x05E0;&#x05D5;&#x05E9;&#x05D0; &#x05D5;&#x05E2;&#x05E8;&#x05DB;&#x05EA; &#x05E6;&#x05D1;&#x05E2;&#x05D9;&#x05DD; (Theme &amp; Color Scheme)" FontSize="15" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,10"/>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                                        <TextBlock Text="ערכת נושא פעילה (current_theme):" FontSize="12" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                                        <TextBlock Text="&#x05E2;&#x05E8;&#x05DB;&#x05EA; &#x05E0;&#x05D5;&#x05E9;&#x05D0; &#x05E4;&#x05E2;&#x05D9;&#x05DC;&#x05D4; (current_theme):" FontSize="12" Foreground="#D1D5DB" Margin="0,0,0,4"/>
                                         <ComboBox x:Name="CmbTheme" Height="32" FontSize="13" Foreground="#111111"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="1">
-                                        <TextBlock Text="סכימת צבעים (color_scheme):" FontSize="12" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                                        <TextBlock Text="&#x05E1;&#x05DB;&#x05D9;&#x05DE;&#x05EA; &#x05E6;&#x05D1;&#x05E2;&#x05D9;&#x05DD; (color_scheme):" FontSize="12" Foreground="#D1D5DB" Margin="0,0,0,4"/>
                                         <ComboBox x:Name="CmbColorScheme" Height="32" FontSize="13" IsEditable="True" Foreground="#111111"/>
                                     </StackPanel>
                                 </Grid>
@@ -906,24 +905,24 @@ $xamlText = @'
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="דגלי הפעלה של ספוטייפיי (spotify_launch_flags)" FontSize="15" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,6"/>
-                                <TextBlock Text="דגלי שורת פקודה שיתווספו בכל הפעלה/איתחול של Spotify (מופרדים עם |):" FontSize="12" Foreground="#9CA3AF" Margin="0,0,0,8"/>
+                                <TextBlock Text="&#x05D3;&#x05D2;&#x05DC;&#x05D9; &#x05D4;&#x05E4;&#x05E2;&#x05DC;&#x05D4; &#x05E9;&#x05DC; &#x05E1;&#x05E4;&#x05D5;&#x05D8;&#x05D9;&#x05D9;&#x05E4;&#x05D9;&#x05D9; (spotify_launch_flags)" FontSize="15" FontWeight="Bold" Foreground="#1DB954" Margin="0,0,0,6"/>
+                                <TextBlock Text="&#x05D3;&#x05D2;&#x05DC;&#x05D9; &#x05E9;&#x05D5;&#x05E8;&#x05EA; &#x05E4;&#x05E7;&#x05D5;&#x05D3;&#x05D4; &#x05E9;&#x05D9;&#x05EA;&#x05D5;&#x05D5;&#x05E1;&#x05E4;&#x05D5; &#x05D1;&#x05DB;&#x05DC; &#x05D4;&#x05E4;&#x05E2;&#x05DC;&#x05D4;/&#x05D0;&#x05D9;&#x05EA;&#x05D7;&#x05D5;&#x05DC; &#x05E9;&#x05DC; Spotify (&#x05DE;&#x05D5;&#x05E4;&#x05E8;&#x05D3;&#x05D9;&#x05DD; &#x05E2;&#x05DD; |):" FontSize="12" Foreground="#9CA3AF" Margin="0,0,0,8"/>
                                 <TextBox x:Name="TxtLaunchFlags" Background="#222222" Foreground="#FFFFFF" BorderBrush="#3A3A3A" BorderThickness="1" Padding="10,7" FontSize="13" Margin="0,0,0,10"/>
                                 <WrapPanel>
                                     <Button x:Name="BtnFlagMinimized" Content="+ --minimized" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,6"/>
                                     <Button x:Name="BtnFlagDisableGpu" Content="+ --disable-gpu" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,6"/>
                                     <Button x:Name="BtnFlagScale1" Content="+ --force-device-scale-factor=1" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,6"/>
-                                    <Button x:Name="BtnFlagClear" Content="נקה דגלים" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,6"/>
+                                    <Button x:Name="BtnFlagClear" Content="&#x05E0;&#x05E7;&#x05D4; &#x05D3;&#x05D2;&#x05DC;&#x05D9;&#x05DD;" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,6"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="נתיבים מזוהים במערכת (Detected Paths)" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,8"/>
-                                <TextBlock Text="נתיב Spotify (spotify_path):" FontSize="12" Foreground="#9CA3AF"/>
+                                <TextBlock Text="&#x05E0;&#x05EA;&#x05D9;&#x05D1;&#x05D9;&#x05DD; &#x05DE;&#x05D6;&#x05D5;&#x05D4;&#x05D9;&#x05DD; &#x05D1;&#x05DE;&#x05E2;&#x05E8;&#x05DB;&#x05EA; (Detected Paths)" FontSize="15" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,8"/>
+                                <TextBlock Text="&#x05E0;&#x05EA;&#x05D9;&#x05D1; Spotify (spotify_path):" FontSize="12" Foreground="#9CA3AF"/>
                                 <TextBox x:Name="TxtSpotifyPath" Background="#222222" Foreground="#D1D5DB" BorderBrush="#3A3A3A" BorderThickness="1" Padding="8,6" Margin="0,4,0,10"/>
-                                <TextBlock Text="קובץ העדפות (prefs_path):" FontSize="12" Foreground="#9CA3AF"/>
+                                <TextBlock Text="&#x05E7;&#x05D5;&#x05D1;&#x05E5; &#x05D4;&#x05E2;&#x05D3;&#x05E4;&#x05D5;&#x05EA; (prefs_path):" FontSize="12" Foreground="#9CA3AF"/>
                                 <TextBox x:Name="TxtPrefsPath" Background="#222222" Foreground="#D1D5DB" BorderBrush="#3A3A3A" BorderThickness="1" Padding="8,6" Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
@@ -932,7 +931,7 @@ $xamlText = @'
             </TabItem>
 
             <!-- TAB 5: Logs -->
-            <TabItem Header="לוג פעילות (Logs)">
+            <TabItem Header="&#x05DC;&#x05D5;&#x05D2; &#x05E4;&#x05E2;&#x05D9;&#x05DC;&#x05D5;&#x05EA; (Logs)">
                 <Border Style="{StaticResource CardStyle}" Margin="4,10,4,4">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -940,8 +939,8 @@ $xamlText = @'
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
                         <DockPanel Grid.Row="0" Margin="0,0,0,8">
-                            <TextBlock Text="יומן פעולות בזמן אמת (Output Console)" FontSize="14" FontWeight="Bold" Foreground="#1DB954" VerticalAlignment="Center"/>
-                            <Button x:Name="BtnClearLog" Content="נקה יומן" Style="{StaticResource SecondaryBtn}" DockPanel.Dock="Right" HorizontalAlignment="Right"/>
+                            <TextBlock Text="&#x05D9;&#x05D5;&#x05DE;&#x05DF; &#x05E4;&#x05E2;&#x05D5;&#x05DC;&#x05D5;&#x05EA; &#x05D1;&#x05D6;&#x05DE;&#x05DF; &#x05D0;&#x05DE;&#x05EA; (Output Console)" FontSize="14" FontWeight="Bold" Foreground="#1DB954" VerticalAlignment="Center"/>
+                            <Button x:Name="BtnClearLog" Content="&#x05E0;&#x05E7;&#x05D4; &#x05D9;&#x05D5;&#x05DE;&#x05DF;" Style="{StaticResource SecondaryBtn}" DockPanel.Dock="Right" HorizontalAlignment="Right"/>
                         </DockPanel>
                         <TextBox x:Name="TxtLog" Grid.Row="1" IsReadOnly="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
                                  Background="#0D0D0D" Foreground="#E5E7EB" FontFamily="Consolas" FontSize="12" BorderBrush="#2A2A2A" BorderThickness="1" Padding="10" TextWrapping="Wrap"/>
@@ -953,11 +952,11 @@ $xamlText = @'
         <!-- Bottom Action Bar -->
         <Border Grid.Row="2" Background="#181818" BorderBrush="#2A2A2A" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,10,0,0">
             <DockPanel LastChildFill="False">
-                <TextBlock x:Name="TxtFooterStatus" Text="מוכן." Foreground="#9CA3AF" VerticalAlignment="Center" FontSize="12.5" DockPanel.Dock="Left"/>
+                <TextBlock x:Name="TxtFooterStatus" Text="&#x05DE;&#x05D5;&#x05DB;&#x05DF;." Foreground="#9CA3AF" VerticalAlignment="Center" FontSize="12.5" DockPanel.Dock="Left"/>
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-                    <Button x:Name="BtnReload" Content="טען מחדש (Reload)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"/>
-                    <Button x:Name="BtnSaveOnly" Content="שמור הגדרות בלבד (Save)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"/>
-                    <Button x:Name="BtnSaveApply" Content="שמור והחל על ספוטייפיי (Save &amp; Apply)" Style="{StaticResource PrimaryBtn}"/>
+                    <Button x:Name="BtnReload" Content="&#x05D8;&#x05E2;&#x05DF; &#x05DE;&#x05D7;&#x05D3;&#x05E9; (Reload)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnSaveOnly" Content="&#x05E9;&#x05DE;&#x05D5;&#x05E8; &#x05D4;&#x05D2;&#x05D3;&#x05E8;&#x05D5;&#x05EA; &#x05D1;&#x05DC;&#x05D1;&#x05D3; (Save)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnSaveApply" Content="&#x05E9;&#x05DE;&#x05D5;&#x05E8; &#x05D5;&#x05D4;&#x05D7;&#x05DC; &#x05E2;&#x05DC; &#x05E1;&#x05E4;&#x05D5;&#x05D8;&#x05D9;&#x05D9;&#x05E4;&#x05D9;&#x05D9; (Save &amp; Apply)" Style="{StaticResource PrimaryBtn}"/>
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -1421,7 +1420,7 @@ $controls.BtnReload.Add_Click({ Run-SafeAction { Load-StateToUi } })
 $controls.BtnSaveOnly.Add_Click({
     Run-SafeAction {
         Save-UiToConfig
-        [Windows.MessageBox]::Show('ההגדרות נשמרו לקובץ הקונפיג בהצלחה!', 'Spotify Control Center', 'OK', 'Information') | Out-Null
+        [Windows.MessageBox]::Show('$([char]0x05D4)$([char]0x05D4)$([char]0x05D2)$([char]0x05D3)$([char]0x05E8)$([char]0x05D5)$([char]0x05EA) $([char]0x05E0)$([char]0x05E9)$([char]0x05DE)$([char]0x05E8)$([char]0x05D5) $([char]0x05DC)$([char]0x05E7)$([char]0x05D5)$([char]0x05D1)$([char]0x05E5) $([char]0x05D4)$([char]0x05E7)$([char]0x05D5)$([char]0x05E0)$([char]0x05E4)$([char]0x05D9)$([char]0x05D2) $([char]0x05D1)$([char]0x05D4)$([char]0x05E6)$([char]0x05DC)$([char]0x05D7)$([char]0x05D4)!', 'Spotify Control Center', 'OK', 'Information') | Out-Null
     }
 })
 $controls.BtnSaveApply.Add_Click({
@@ -1430,7 +1429,7 @@ $controls.BtnSaveApply.Add_Click({
         $bypass = ($controls.ChkBypassAdmin.IsChecked -eq $true)
         $res = Invoke-EngineAction -Arguments @('apply') -BypassAdmin:$bypass -OnLog { param($m) Write-UiLog $m }
         if (-not $res.Success) { throw "Apply exited with code $($res.ExitCode). If Spotify updated, click 'Backup & Apply'. If running as Admin, launch normally or enable Bypass Admin." }
-        [Windows.MessageBox]::Show('ההגדרות נשמרו והוחלו על Spotify בהצלחה!', 'Spotify Control Center', 'OK', 'Information') | Out-Null
+        [Windows.MessageBox]::Show('$([char]0x05D4)$([char]0x05D4)$([char]0x05D2)$([char]0x05D3)$([char]0x05E8)$([char]0x05D5)$([char]0x05EA) $([char]0x05E0)$([char]0x05E9)$([char]0x05DE)$([char]0x05E8)$([char]0x05D5) $([char]0x05D5)$([char]0x05D4)$([char]0x05D5)$([char]0x05D7)$([char]0x05DC)$([char]0x05D5) $([char]0x05E2)$([char]0x05DC) Spotify $([char]0x05D1)$([char]0x05D4)$([char]0x05E6)$([char]0x05DC)$([char]0x05D7)$([char]0x05D4)!', 'Spotify Control Center', 'OK', 'Information') | Out-Null
     }
 })
 
